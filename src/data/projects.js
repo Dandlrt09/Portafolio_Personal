@@ -151,7 +151,7 @@ export const featuredProjects = [
             es: 'Página de inicio de la tienda ANV·BAR con una prenda bordó sobre fondo floral',
             en: 'ANV·BAR storefront home page with a burgundy garment on a floral background'
         },
-        repo: 'https://github.com/Dandlrt09/P-gina-Web-ANV-BAR',
+        repo: 'https://github.com/Dandlrt09/ANV-BAR-Web',
         demo: 'https://anvbarpage.danieldelosriost.workers.dev',
         meta: {
             es: 'Único cliente real · el lanzamiento depende de la marca',
@@ -209,7 +209,7 @@ export const featuredProjects = [
            Se declara explícito para no pisar el fallback genérico, que sirve para cualquier
            proyecto sin imagen. */
         logo: aiPdfMark,
-        repo: 'https://github.com/Dandlrt09/Freelancer_Proyects/tree/main/ai-pdf-generator',
+        repo: 'https://github.com/Dandlrt09/AI-PDF-Generator',
         meta: { es: 'CI · CLI + web sobre un mismo core', en: 'CI · CLI + web over a single core' }
     }
 ];
