@@ -83,8 +83,11 @@ const Contact = () => {
                         {...revealInfo}
                         className="flex flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-surface p-6 lg:p-7"
                     >
-                        <span className="inline-flex items-center gap-2 self-start rounded-full border border-secondary/20 bg-secondary/5 px-3 py-1 text-xs font-medium tracking-wide text-secondary">
-                            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-secondary" />
+                        {/* La disponibilidad pasó de 31 a 61 caracteres y envuelve a dos líneas en
+                            el ancho de la columna. La píldora no cambia de forma; sólo se alinea el
+                            punto con la primera línea en vez de quedar flotando entre las dos. */}
+                        <span className="inline-flex items-start gap-2 self-start rounded-full border border-secondary/20 bg-secondary/5 px-3 py-1 text-xs font-medium leading-snug tracking-wide text-secondary">
+                            <span aria-hidden="true" className="mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full bg-secondary" />
                             {t.contact.availability}
                         </span>
 
@@ -120,9 +123,9 @@ const Contact = () => {
                                     copiedLabel={t.contact.copied}
                                 />
                             </div>
-                            <p className="mt-2.5 text-xs text-text-muted">
-                                {t.contact.responseTime} · {CONTACT_LOCATION}
-                            </p>
+                            {/* La ubicación queda; la promesa de responder en menos de 24 h se
+                                quitó a propósito: es un compromiso que no corresponde asumir. */}
+                            <p className="mt-2.5 text-xs text-text-muted">{CONTACT_LOCATION}</p>
                         </div>
 
                         {/* Los canales con nombre y no solo el ícono: un círculo sin etiqueta

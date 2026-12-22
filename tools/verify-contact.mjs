@@ -196,35 +196,45 @@ if (!existsSync(libPath)) {
 // aprobada por el dueño: si cambia, este bloque cambia con ella.
 const COLUMN = {
     es: {
-        availability: 'Disponible para proyectos freelance',
-        response: 'Respondo en menos de 24 h',
+        availability: 'Disponible para oportunidades laborales y proyectos freelance',
+        // La promesa de responder en menos de 24 h se retiró por decisión del dueño:
+        // la sección invita a reclutadores y equipos, no solo a proyectos freelance.
+        removedPromise: '24 h',
         helpTitle: 'En qué te puedo ayudar',
         bullets: [
-            'Aplicaciones de datos e IA de punta a punta',
-            'Cuadros de mando y modelos predictivos',
-            'Web fullstack: React y Python',
-            'Automatización con agentes de IA',
+            'Desarrollo Full Stack',
+            'Desarrollo e integración de APIs',
+            'Integración de IA y automatización',
+            'Aplicaciones orientadas a datos',
         ],
     },
     en: {
-        availability: 'Open to freelance projects',
-        response: 'I reply within 24 hours',
+        availability: 'Open to job opportunities and freelance projects',
+        removedPromise: '24 hours',
         helpTitle: 'What I can help with',
         bullets: [
-            'End-to-end data and AI applications',
-            'Dashboards and predictive models',
-            'Fullstack web: React and Python',
-            'Automation with AI agents',
+            'Full Stack Development',
+            'API Development & Integration',
+            'AI Integration & Automation',
+            'Data-Driven Applications',
         ],
     },
 };
 
-for (const [lang, html] of [['es', es], ['en', en]]) {
+for (const [lang, raw] of [['es', es], ['en', en]]) {
     const copy = COLUMN[lang];
+    /* El SSR escapa `&` como `&amp;`: "API Development & Integration" no coincidiría nunca
+       contra el HTML crudo. Se decodifica sólo para comparar texto, no se reescribe el copy. */
+    const html = raw.replace(/&amp;/g, '&');
     check(
-        `COL1 (${lang}): declara disponibilidad y tiempo de respuesta`,
-        html.includes(copy.availability) && html.includes(copy.response),
-        'falta la disponibilidad o el tiempo de respuesta'
+        `COL1 (${lang}): declara disponibilidad abierta a equipos y freelance`,
+        html.includes(copy.availability),
+        `buscado=${copy.availability}`
+    );
+    check(
+        `COL1 (${lang}): ya no promete respuesta en 24 h`,
+        !html.includes(copy.removedPromise),
+        `todavía aparece "${copy.removedPromise}"`
     );
     check(
         `COL1 (${lang}): los 4 bullets de "${copy.helpTitle}"`,

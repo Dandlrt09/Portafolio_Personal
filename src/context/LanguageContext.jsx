@@ -7,9 +7,9 @@ const LanguageContext = createContext();
 const translations = {
     es: {
         hero: {
-            badge: "Desarrollador Fullstack — Datos e IA",
+            badge: "Ingeniero de Software Junior | Desarrollador Full Stack",
             title: "Daniel De los Ríos",
-            subtitle: "Construyo aplicaciones de datos e IA de punta a punta: backend, frontend y el modelo en el medio. Del problema a la app que lo resuelve.",
+            subtitle: "Construyo aplicaciones web de punta a punta con Python, React y TypeScript, combinando arquitectura modular, pruebas automatizadas e integración de inteligencia artificial.",
             stackLabel: "Tecnologías principales",
             cta: "Ver proyectos",
             resume: "Ver CV"
@@ -17,13 +17,14 @@ const translations = {
         nav: {
             projects: "Proyectos",
             about: "Sobre mí",
+            skills: "Habilidades",
             contact: "Contacto",
             cv: "CV",
             switchTo: "English"
         },
         projects: {
             title: "Proyectos",
-            featuredTitle: "Aplicaciones de datos e IA",
+            featuredTitle: "Desarrollo de software",
             featuredIntro: "Proyectos que construí de punta a punta: el problema, el stack y la decisión técnica detrás de cada uno.",
             analyticsTitle: "Analítica y BI",
             analyticsIntro: "Cuadros de mando y modelos predictivos sobre datos reales.",
@@ -42,10 +43,15 @@ const translations = {
                 close: "Cerrar",
                 page: "Página",
                 previous: "Anterior",
-                next: "Siguiente"
+                next: "Siguiente",
+                captures: "Capturas"
             },
             viewRepo: "Ver código",
             viewDemo: "Ver demo",
+            viewExamples: "Ver ejemplos",
+            download: "Descargar",
+            pauseRotation: "Pausar el cambio automático",
+            playRotation: "Reanudar el cambio automático",
             viewDashboard: "Ver dashboard",
             viewPdf: "Descargar PDF",
             viewReport: "Ver reporte",
@@ -54,7 +60,7 @@ const translations = {
         },
         about: {
             title: "Sobre mí",
-            description: "Soy desarrollador Fullstack. Trabajo en todo el producto: diseño la arquitectura, desarrollo el backend y el frontend. Vengo de Ingeniería Multimedia, donde estudié programación, diseño y comunicación. Por eso no me alcanza con que funcione: también me ocupo de que se entienda.\n\nHoy construyo aplicaciones de datos e IA de punta a punta. En Datara el reto no fue la IA — fue el sandbox donde corre el código que la IA genera. En ANV·BAR fue llevar un catálogo real a producción con autenticación y políticas de acceso. No separo lo técnico de lo visual: son parte del mismo trabajo."
+            description: "Desarrollador Full Stack, ingeniero multimedia de formación. Construyo aplicaciones de punta a punta: la arquitectura, el backend y la interfaz.\n\nTrabajo con Python, FastAPI, React y TypeScript. Escribo la especificación antes del código, valido cada entrega con pruebas automatizadas y uso la IA como herramienta, no como atajo.\n\nEn Datara el reto no fue la IA: fue el sandbox donde corre el código que genera. En ANV·BAR, construir y entregar un catálogo comercial con autenticación y control de permisos. No separo lo técnico de lo visual: también me ocupo de que se entienda."
         },
         // The skill list, its groups and its levels live in src/data/skills.js:
         // a level is not language, and the ids must not change with the language.
@@ -76,17 +82,16 @@ const translations = {
         },
         contact: {
             title: "Contacto",
-            description: "¿Tienes un proyecto en mente, o buscas a alguien que construya la aplicación y no solo el modelo? Escríbeme.",
+            description: "¿Buscas un desarrollador para tu equipo o tienes un proyecto en mente? Hablemos.",
             cv: "Descargar CV",
             directTitle: "Escríbeme directo",
-            availability: "Disponible para proyectos freelance",
-            responseTime: "Respondo en menos de 24 h",
+            availability: "Disponible para oportunidades laborales y proyectos freelance",
             helpTitle: "En qué te puedo ayudar",
             help: [
-                "Aplicaciones de datos e IA de punta a punta",
-                "Cuadros de mando y modelos predictivos",
-                "Web fullstack: React y Python",
-                "Automatización con agentes de IA",
+                "Desarrollo Full Stack",
+                "Desarrollo e integración de APIs",
+                "Integración de IA y automatización",
+                "Aplicaciones orientadas a datos",
             ],
             copy: "Copiar",
             copied: "Copiado",
@@ -116,15 +121,19 @@ const translations = {
                 captchaRequired: "Confirma el captcha para enviar."
             }
         },
+        seo: {
+            title: "Daniel De los Ríos | Desarrollador Full Stack",
+            description: "Desarrollador Full Stack en Barranquilla, Colombia. Python, FastAPI, React, TypeScript e integración de IA. Conoce mis proyectos y experiencia técnica."
+        },
         footer: {
             rights: "Todos los derechos reservados."
         }
     },
     en: {
         hero: {
-            badge: "Fullstack Developer — Data & AI",
+            badge: "Junior Software Engineer | Full Stack Developer",
             title: "Daniel De los Ríos",
-            subtitle: "I build end-to-end data and AI applications: backend, frontend, and the model in between. From the problem to the app that solves it.",
+            subtitle: "I build end-to-end web applications with Python, React and TypeScript, combining modular architecture, automated testing and artificial intelligence integration.",
             stackLabel: "Core technologies",
             cta: "View projects",
             resume: "View CV"
@@ -132,13 +141,14 @@ const translations = {
         nav: {
             projects: "Projects",
             about: "About",
+            skills: "Skills",
             contact: "Contact",
             cv: "CV",
             switchTo: "Español"
         },
         projects: {
             title: "Projects",
-            featuredTitle: "Data & AI applications",
+            featuredTitle: "Software Development",
             featuredIntro: "Projects I built end to end: the problem, the stack, and the technical decision behind each one.",
             analyticsTitle: "Analytics & BI",
             analyticsIntro: "Dashboards and predictive models on real data.",
@@ -157,10 +167,15 @@ const translations = {
                 close: "Close",
                 page: "Page",
                 previous: "Previous",
-                next: "Next"
+                next: "Next",
+                captures: "Screenshots"
             },
             viewRepo: "View code",
             viewDemo: "View demo",
+            viewExamples: "View examples",
+            download: "Download",
+            pauseRotation: "Pause automatic switching",
+            playRotation: "Resume automatic switching",
             viewDashboard: "View dashboard",
             viewPdf: "Download PDF",
             viewReport: "View report",
@@ -169,7 +184,7 @@ const translations = {
         },
         about: {
             title: "About",
-            description: "I'm a Fullstack developer. I work across the whole product: I design the architecture, and build the backend and the frontend. I come from Multimedia Engineering, where I studied programming, design, and communication. So it's not enough for me that it works — I also make sure it's understandable.\n\nToday I build end-to-end data and AI applications. At Datara the challenge wasn't the AI — it was the sandbox where the AI-generated code runs. At ANV·BAR it was taking a real catalogue to production with authentication and access policies. I don't separate the technical from the visual: they're part of the same job."
+            description: "Full Stack developer, multimedia engineer by training. I build applications end to end: the architecture, the backend and the interface.\n\nI work with Python, FastAPI, React and TypeScript. I write the specification before the code, validate every delivery with automated tests, and use AI as a tool, not a shortcut.\n\nAt Datara the challenge wasn't the AI: it was the sandbox where the code it generates runs. At ANV·BAR, building and shipping a commercial catalogue with authentication and permission control. I don't separate the technical from the visual: I also make sure it's understandable."
         },
         // See the Spanish branch: the skill data lives in src/data/skills.js.
         skills: {
@@ -189,17 +204,16 @@ const translations = {
         },
         contact: {
             title: "Get in touch",
-            description: "Have a project in mind, or looking for someone who builds the application and not just the model? Get in touch.",
+            description: "Looking for a developer for your team, or have a project in mind? Let's talk.",
             cv: "Download CV",
             directTitle: "Write me directly",
-            availability: "Open to freelance projects",
-            responseTime: "I reply within 24 hours",
+            availability: "Open to job opportunities and freelance projects",
             helpTitle: "What I can help with",
             help: [
-                "End-to-end data and AI applications",
-                "Dashboards and predictive models",
-                "Fullstack web: React and Python",
-                "Automation with AI agents",
+                "Full Stack Development",
+                "API Development & Integration",
+                "AI Integration & Automation",
+                "Data-Driven Applications",
             ],
             copy: "Copy",
             copied: "Copied",
@@ -229,6 +243,10 @@ const translations = {
                 captchaRequired: "Complete the captcha to send."
             }
         },
+        seo: {
+            title: "Daniel De los Ríos | Full Stack Developer",
+            description: "Full Stack Developer based in Barranquilla, Colombia. Python, FastAPI, React, TypeScript and AI integration. Explore my projects and technical experience."
+        },
         footer: {
             rights: "All rights reserved."
         }
@@ -242,9 +260,27 @@ export const LanguageProvider = ({ children, initialLanguage = 'es' }) => {
 
     // El atributo lang del <html> sigue al idioma activo: sin esto, todo el sitio
     // queda declarado como español para lectores de pantalla y traductores.
+    /* El documento es único y el sitio es bilingüe: `lang` cambia el árbol de textos, pero las
+       meta etiquetas viven en el HTML y sólo se pueden refrescar desde acá. Google indexa el
+       título estático en español; esto se ocupa de que la pestaña y la tarjeta compartida
+       acompañen el idioma elegido. Los atributos se actualizan en sitio, sin recrear nodos: si
+       no existen se deja el del HTML en vez de inventar uno nuevo. */
     useEffect(() => {
+        const { title, description } = t.seo;
         document.documentElement.lang = language;
-    }, [language]);
+        document.title = title;
+
+        const update = (attribute, key, value) => {
+            const element = document.head.querySelector(`meta[${attribute}="${key}"]`);
+            if (element) element.setAttribute('content', value);
+        };
+
+        update('name', 'description', description);
+        update('property', 'og:title', title);
+        update('property', 'og:description', description);
+        update('name', 'twitter:title', title);
+        update('name', 'twitter:description', description);
+    }, [language, t]);
 
     const toggleLanguage = () => {
         setLanguage((prev) => (prev === 'es' ? 'en' : 'es'));

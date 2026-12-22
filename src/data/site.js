@@ -6,7 +6,7 @@ export const CV_URL =
     'https://drive.google.com/file/d/18K0VyqUcnGKAGnFtOs223WszclZnH9YB/view?usp=sharing';
 
 export const GITHUB_URL = 'https://github.com/Dandlrt09';
-export const LINKEDIN_URL = 'https://www.linkedin.com/in/danieldlrt09';
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/daniel-rios-dev';
 
 /**
  * Contacto. El correo vive acá y no en los textos de idioma: es el mismo número,
@@ -62,8 +62,12 @@ export const HCAPTCHA_FREE_SITEKEY = '50b2fe65-b00b-4b9e-ad62-3ba471098be2';
  * forces these tilts to stay fairly round. Making the portrait bigger shrinks
  * the rings until labels land on the face again.
  *
- * The six per ring are the most representative of each group in the Skills
- * section: Desarrollo, Datos & ML, IA aplicada, BI and Diseño.
+ * The order is the emphasis: the inner ring carries the four languages and
+ * frameworks the profile leads with (Python, FastAPI, React, TypeScript) and the
+ * outer ring the four tools that back them (PostgreSQL, Supabase, Git, pytest).
+ * Four per ring, not six, so each label keeps room to breathe and the priority
+ * stack reads before anything else. The rest of the stack lives in the Skills
+ * section (src/data/skills.js), not in the orbit.
  */
 export const HERO_ORBITS = [
     {
@@ -71,16 +75,19 @@ export const HERO_ORBITS = [
         tilt: 0.74,
         speed: 0.055,
         dragFactor: 1.15,
-        phase: 0,
-        labels: ['Python', 'FastAPI', 'React', 'SQL', 'Pandas', 'Scikit-learn'],
+        // Four labels land on the diagonals, not on the axes: at this radius the
+        // top and bottom slots would sit on the portrait's own axis and start out
+        // half hidden behind it.
+        phase: Math.PI / 4,
+        labels: ['Python', 'FastAPI', 'React', 'TypeScript'],
     },
     {
         radius: 0.43,
         tilt: 0.78,
         speed: -0.038,
         dragFactor: 0.85,
-        phase: Math.PI / 6,
-        labels: ['TypeScript', 'Postgres', 'Gemini API', 'Streamlit', 'Power BI', 'UX/UI'],
+        phase: 0,
+        labels: ['PostgreSQL', 'Supabase', 'Git', 'pytest'],
     },
 ];
 
