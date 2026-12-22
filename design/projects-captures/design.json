@@ -1,0 +1,28 @@
+{
+  "title": "Capturas en Proyectos",
+  "brief": "Cómo mostrar las capturas reales de Datara, ANV·BAR y AI PDF Generator en las tres fichas destacadas de la sección Proyectos",
+  "feature": "odd/tasks/proyectos-software-development.md",
+  "artboards": [
+    {
+      "file": "01-una-captura.html",
+      "title": "Una captura, grande",
+      "tradeoff": "Da el máximo detalle por imagen y no agrega ni una línea de componente nuevo, pero sólo se ve una superficie por proyecto y la banda queda como único lugar con el nombre grande.",
+      "width": 1440,
+      "height": 1980
+    },
+    {
+      "file": "02-hero-y-tira.html",
+      "title": "Captura grande y tira",
+      "tradeoff": "Muestra dos o tres superficies por proyecto sin ninguna interacción, a cambio de ~130px más de alto por tarjeta, miniaturas demasiado pequeñas para leerse en el teléfono y un arreglo `captures[]` por proyecto en `projects.js`.",
+      "width": 1440,
+      "height": 2220
+    },
+    {
+      "file": "03-galeria-clickeable.html",
+      "title": "Galería clickeable",
+      "tradeoff": "Es la única variante que muestra todas las superficies sin hacer la tarjeta más alta, a cambio de ~40 líneas de JS nuevo con estado y manejo de foco, más el arreglo `captures[]`; y quien no hace clic nunca ve el panel ni las otras capturas.",
+      "width": 1440,
+      "height": 2060
+    }
+  ]
+}

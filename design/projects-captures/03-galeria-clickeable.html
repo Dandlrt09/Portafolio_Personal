@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 · Galería clickeable — Capturas en Proyectos</title>
+<style>
+  :root{
+    --background:#0f172a; --surface:#1e293b; --primary:#8b5cf6; --secondary:#06b6d4;
+    --text:#f8fafc; --text-muted:#94a3b8; --amber:#fbbf24;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--background); color:var(--text); padding:44px 48px 64px;
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased; font-size:16px; line-height:1.6;
+  }
+  .caption{max-width:1344px;margin:0 auto 28px}
+  .kicker{margin:0;font-size:12px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--secondary)}
+  .caption h1{margin:6px 0 8px;font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.02em}
+  .caption p{margin:0;max-width:82ch;font-size:14px;color:var(--text-muted)}
+  .caption strong{color:var(--text);font-weight:600}
+  .caption code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--secondary)}
+
+  .card{
+    max-width:1344px;margin:0 auto;border:1px solid rgba(255,255,255,.10);
+    border-radius:12px;background:var(--surface);overflow:hidden;
+  }
+
+  /* ---------- banda con galería ---------- */
+  .band{position:relative;height:340px;background:var(--background);overflow:hidden}
+  .stage{position:absolute;inset:0}
+  .shot{position:absolute;inset:0;opacity:0;transition:opacity .15s ease}
+  .shot.on{opacity:1}
+  .veil{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(15,23,42,.10) 0%,rgba(15,23,42,.74) 56%,rgba(15,23,42,.97) 100%);
+  }
+  .band .top{position:absolute;left:32px;top:24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .top-right{position:absolute;right:32px;top:24px;display:flex;gap:8px;align-items:center}
+  .band .bottom{position:absolute;left:32px;right:32px;bottom:22px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+  .shot-tag{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;
+    color:var(--text-muted);background:rgba(15,23,42,.72);
+    border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:3px 8px;
+  }
+  .counter{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;
+    color:var(--text-muted);background:rgba(15,23,42,.72);
+    border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:3px 8px;
+  }
+  .status{
+    border:1px solid rgba(6,182,212,.20);background:rgba(6,182,212,.05);color:var(--secondary);
+    border-radius:999px;padding:4px 12px;font-size:12px;font-weight:500;letter-spacing:.05em;
+  }
+  .band-title{font-size:30px;font-weight:700;letter-spacing:-.03em;margin:0}
+  .band-title small{display:block;font-size:14px;font-weight:500;letter-spacing:0;color:var(--primary);margin-top:4px}
+  .band-stack{margin-top:12px}
+
+  /* ---------- miniaturas clickeables ---------- */
+  .gthumbs{
+    display:flex;gap:10px;flex:none;padding:8px;
+    background:rgba(15,23,42,.66);border:1px solid rgba(255,255,255,.10);border-radius:10px;
+  }
+  .gthumb{
+    appearance:none;-webkit-appearance:none;margin:0;cursor:pointer;color:var(--text-muted);
+    font-family:inherit;font-size:inherit;
+    display:flex;flex-direction:column;align-items:center;gap:5px;
+    padding:5px;background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.10);border-radius:8px;
+  }
+  .gthumb-mock{
+    display:block;width:96px;height:60px;position:relative;overflow:hidden;
+    border-radius:5px;background:var(--background);border:1px solid rgba(255,255,255,.08);
+  }
+  .gthumb-cap{font-size:10.5px;font-weight:500;letter-spacing:.03em;color:var(--text-muted)}
+  .gthumb.on{border-color:var(--primary)}
+  .gthumb.on .gthumb-cap{color:var(--primary)}
+  .gthumb:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+  /* ---------- wireframe genérico de captura ---------- */
+  .mock{position:absolute;inset:0;padding:64px 32px 130px;display:flex;flex-direction:column;gap:10px}
+  .mock-bar{display:flex;align-items:center;gap:6px}
+  .mock-bar i{width:7px;height:7px;border-radius:999px;background:rgba(148,163,184,.35);display:block}
+  .mock-bar span{margin-left:8px;font-size:10px;color:rgba(148,163,184,.55);font-family:ui-monospace,Menlo,monospace}
+  .mock-nav{display:flex;gap:8px;align-items:center;margin-top:2px}
+  .mock-nav b{height:8px;width:64px;border-radius:3px;background:rgba(148,163,184,.30);display:block}
+  .mock-nav b.wide{width:104px;background:rgba(248,250,252,.55)}
+  .mock-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:6px}
+  .mock-tile{aspect-ratio:3/4;border-radius:6px;background:rgba(148,163,184,.13);border:1px solid rgba(255,255,255,.06);position:relative;overflow:hidden}
+  .mock-tile::after{content:"";position:absolute;left:12%;right:12%;bottom:14%;height:44%;border-radius:4px 4px 40% 40%/6px 6px 60% 60%;background:rgba(148,163,184,.22)}
+  .mock-tile.hi{background:rgba(139,92,246,.20);border-color:rgba(139,92,246,.45)}
+
+  /* ---------- wireframe 2: panel de administración ---------- */
+  .mock-admin{position:absolute;inset:0;padding:40px 32px 130px;display:flex;gap:14px}
+  .mock-side{width:20%;border-radius:8px;background:rgba(148,163,184,.12);border:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:8px;padding:12px}
+  .mock-side b{height:8px;border-radius:3px;background:rgba(148,163,184,.25)}
+  .mock-side b.on{background:rgba(139,92,246,.50)}
+  .mock-main{flex:1;display:flex;flex-direction:column;gap:8px}
+  .mock-tblhead{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;padding:0 4px}
+  .mock-tblhead span{height:8px;border-radius:3px;background:rgba(148,163,184,.30)}
+  .mock-tblrow{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;align-items:center;padding:9px 4px;border-top:1px solid rgba(255,255,255,.06)}
+  .mock-tblrow span{height:10px;border-radius:3px;background:rgba(148,163,184,.14)}
+  .mock-tblrow span:first-child{background:rgba(148,163,184,.22)}
+  .mock-tblrow.hi{background:rgba(139,92,246,.10);border-radius:6px}
+  .mock-tblrow.hi span:first-child{background:rgba(139,92,246,.42)}
+
+  /* ---------- wireframe 3: vista móvil ---------- */
+  .mock-phone{position:absolute;inset:0;padding:34px 32px 120px;display:flex;justify-content:center}
+  .phone{
+    width:200px;height:100%;border-radius:22px;border:1px solid rgba(255,255,255,.16);
+    background:rgba(148,163,184,.07);padding:12px;display:flex;flex-direction:column;gap:9px;
+  }
+  .phone .pf{height:46px;border-radius:8px;background:rgba(148,163,184,.14);border:1px solid rgba(255,255,255,.06)}
+  .phone .pl{height:7px;border-radius:3px;background:rgba(148,163,184,.22)}
+  .phone .pl.short{width:58%}
+
+  /* ---------- head ---------- */
+  .head{display:flex;align-items:flex-start;justify-content:space-between;gap:32px;padding:24px 32px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .head h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-.02em}
+  .head .tagline{margin:4px 0 0;font-size:14px;font-weight:500;color:var(--primary)}
+  .meter-box{text-align:right;flex:none}
+  .meter-row{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+  .meter{display:flex;gap:2px}
+  .meter svg{fill:var(--amber);color:var(--amber)}
+  .meter svg.off{fill:none;color:rgba(255,255,255,.10)}
+  .meter-num{font-size:12px;font-weight:600;color:var(--amber)}
+  .meter-label{margin:6px 0 0;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted)}
+
+  /* ---------- métricas ---------- */
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(255,255,255,.08)}
+  .metric{padding:20px 32px}
+  .metric + .metric{border-left:1px solid rgba(255,255,255,.08)}
+  .metric b{display:block;font-size:32px;line-height:1;font-weight:700;letter-spacing:-.03em;color:var(--text)}
+  .metric b em{font-style:normal;font-size:17px;color:var(--secondary);margin-left:2px}
+  .metric span{display:block;margin-top:8px;font-size:12.5px;line-height:1.5;color:var(--text-muted)}
+
+  /* ---------- cuerpo ---------- */
+  .body{display:grid;grid-template-columns:1fr 1fr}
+  .col{padding:24px 32px;display:flex;flex-direction:column;gap:18px}
+  .col + .col{border-left:1px solid rgba(255,255,255,.08)}
+  .role{border-left:2px solid var(--primary);padding-left:14px}
+  .role-label{margin:0 0 6px;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--primary)}
+  .role-text{margin:0;font-size:13.5px;line-height:1.7;color:var(--text)}
+  .role-meta{margin:8px 0 0;font-size:12px;color:var(--text-muted)}
+  .label{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted)}
+  .bullets{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+  .bullets li{position:relative;padding-left:14px;font-size:13.5px;line-height:1.6;color:var(--text-muted)}
+  .bullets li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:1px;background:var(--secondary)}
+  .text{margin:0;font-size:13.5px;line-height:1.7;color:var(--text-muted)}
+  .techs{display:flex;flex-wrap:wrap;gap:6px}
+  .tech{
+    display:inline-flex;align-items:center;gap:6px;padding:3px 9px 3px 3px;
+    border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.04);border-radius:8px;
+    font-size:11.5px;font-weight:500;color:var(--text-muted);
+  }
+  .tech b{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,.06);font-size:9px;font-weight:600;font-family:ui-monospace,Menlo,monospace}
+  .links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:auto}
+  .links a{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:500;color:var(--text);text-decoration:none}
+  .links a.ghost{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);border-radius:8px;padding:5px 11px;color:var(--text)}
+  .links a:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:8px}
+  .meta{font-size:11.5px;color:rgba(148,163,184,.70);font-family:ui-monospace,Menlo,monospace}
+
+  /* ---------- otras dos fichas ---------- */
+  .others{max-width:1344px;margin:38px auto 0}
+  .others h2{margin:0 0 4px;font-size:18px;font-weight:700;letter-spacing:-.02em}
+  .others > p{margin:0 0 16px;font-size:13px;color:var(--text-muted);max-width:82ch}
+  .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .mini{border:1px solid rgba(255,255,255,.10);border-radius:12px;background:var(--surface);overflow:hidden}
+  .mini-band{position:relative;height:210px;background:var(--background);overflow:hidden}
+  .mini-band .veil{background:linear-gradient(180deg,rgba(15,23,42,.05),rgba(15,23,42,.88))}
+  .mini-band .mock{padding:24px 20px 76px}
+  .mini-band .mock-grid{grid-template-columns:repeat(4,1fr);gap:7px}
+  .mini-top{position:absolute;left:18px;bottom:36px}
+  .mini-bottom{position:absolute;left:18px;right:18px;bottom:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
+  .mini-title{font-size:17px;font-weight:700;letter-spacing:-.02em;margin:0}
+  .mini-foot{padding:12px 18px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .mini-foot .tag{font-size:11.5px;color:var(--text-muted)}
+  .mini-foot .shot-tag{background:none;border:0;padding:0}
+  .mini-thumbs{padding:6px;gap:8px}
+  .mini-thumbs .gthumb{padding:4px}
+  .mini-thumbs .gthumb-mock{width:58px;height:40px}
+
+  /* ---------- wireframes pequeños (miniaturas y fichas menores) ---------- */
+  .wf{position:absolute;inset:0;padding:10px;display:flex;flex-direction:column;gap:6px}
+  .wf-nav{display:flex;gap:5px;align-items:center}
+  .wf-bar{height:5px;border-radius:2px;background:rgba(148,163,184,.30);flex:1}
+  .wf-bar.wide{background:rgba(248,250,252,.42);flex:none;width:46%}
+  .wf-nav .wf-bar{max-width:28px}
+  .wf-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1}
+  .wf-grid3 span{border-radius:3px;background:rgba(148,163,184,.15);border:1px solid rgba(255,255,255,.06)}
+  .wf-grid3 span:nth-child(2){background:rgba(139,92,246,.22);border-color:rgba(139,92,246,.40)}
+  .wf-admin{flex-direction:row;gap:6px}
+  .wf-side{width:26%;border-radius:4px;background:rgba(148,163,184,.12);border:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:5px;padding:6px}
+  .wf-side b{height:5px;border-radius:2px;background:rgba(148,163,184,.25)}
+  .wf-side b.on{background:rgba(139,92,246,.50)}
+  .wf-rows{flex:1;display:flex;flex-direction:column;gap:5px;justify-content:center}
+  .wf-rows .r{height:9px;border-radius:3px;background:rgba(148,163,184,.14)}
+  .wf-rows .r.on{height:11px;background:rgba(139,92,246,.32)}
+  .wf-mobile{justify-content:center;align-items:center}
+  .wf-phone{width:52%;margin:auto;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(148,163,184,.07);padding:6px;display:flex;flex-direction:column;gap:4px;height:100%}
+  .wf-phone .l{height:4px;border-radius:2px;background:rgba(148,163,184,.28)}
+  .wf-phone .l.short{width:55%}
+  .wf-phone .block{flex:1;border-radius:4px;background:rgba(148,163,184,.15);border:1px solid rgba(255,255,255,.06)}
+  .wf-charts{justify-content:flex-end}
+  .wf-chart{display:flex;align-items:flex-end;gap:5px;height:72%}
+  .wf-chart span{flex:1;border-radius:2px 2px 0 0;background:rgba(6,182,212,.40)}
+  .wf-chart span:nth-child(1){height:35%}
+  .wf-chart span:nth-child(2){height:62%}
+  .wf-chart span:nth-child(3){height:46%}
+  .wf-chart span:nth-child(4){height:80%;background:rgba(139,92,246,.55)}
+  .wf-prov{gap:5px;justify-content:center}
+  .wf-prov .p{height:15px;border-radius:4px;background:rgba(148,163,184,.14);border:1px solid rgba(255,255,255,.06)}
+  .wf-prov .p.on{background:rgba(6,182,212,.18);border-color:rgba(6,182,212,.40)}
+  .wf-doc{align-items:center;justify-content:center}
+  .doc{width:64%;height:100%;background:#f8fafc;border-radius:4px;padding:7px;display:flex;flex-direction:column;gap:4px}
+  .doc .h{height:6px;width:55%;background:rgba(15,23,42,.55);border-radius:2px}
+  .doc .t{height:3px;background:rgba(15,23,42,.22);border-radius:2px}
+  .doc .t.short{width:70%}
+  .wf-form{justify-content:center}
+  .wf-form .fld{height:13px;border-radius:4px;background:rgba(148,163,184,.14);border:1px solid rgba(255,255,255,.06)}
+  .wf-form .btn{height:15px;width:46%;border-radius:4px;background:rgba(139,92,246,.55)}
+  .wf-analysis{gap:4px;justify-content:center}
+  .wf-analysis .la{height:5px;border-radius:2px;background:rgba(148,163,184,.22)}
+  .wf-analysis .la.short{width:62%}
+  .wf-analysis .lb{height:6px;border-radius:2px;background:rgba(139,92,246,.45);width:80%}
+  .wf-web{flex-direction:row;gap:6px;align-items:stretch}
+  .wf-web .lft{flex:1;display:flex;flex-direction:column;gap:5px;justify-content:center}
+  .wf-web .fld{height:11px;border-radius:3px;background:rgba(148,163,184,.14);border:1px solid rgba(255,255,255,.06)}
+  .wf-web .btn{height:12px;width:60%;border-radius:3px;background:rgba(139,92,246,.55)}
+  .wf-web .pg{flex:1;background:#f8fafc;border-radius:3px;padding:4px;display:flex;flex-direction:column;gap:3px}
+  .wf-web .pg i{height:2px;background:rgba(15,23,42,.22);border-radius:1px}
+  .wf-web .pg i:first-child{height:4px;width:60%;background:rgba(15,23,42,.50)}
+
+  /* miniaturas de la galería: caben en 96×60 y en 58×40 */
+  .gthumb-mock .wf{padding:6px;gap:4px}
+  .gthumb-mock .wf-bar{height:4px}
+  .gthumb-mock .wf-side{padding:4px;gap:3px}
+  .gthumb-mock .wf-side b{height:3px}
+  .gthumb-mock .wf-rows{gap:3px}
+  .gthumb-mock .wf-rows .r{height:5px}
+  .gthumb-mock .wf-phone{padding:4px;gap:3px;width:60%}
+  .gthumb-mock .wf-phone .l{height:3px}
+  .gthumb-mock .wf-chart{gap:3px}
+  .gthumb-mock .wf-prov .p{height:9px}
+  .gthumb-mock .doc{padding:4px;gap:3px;width:70%}
+  .gthumb-mock .doc .h{height:4px}
+  .gthumb-mock .doc .t{height:2px}
+  .gthumb-mock .wf-form .fld{height:8px}
+  .gthumb-mock .wf-form .btn{height:9px}
+  .gthumb-mock .wf-analysis .la{height:3px}
+  .gthumb-mock .wf-analysis .lb{height:4px}
+  .gthumb-mock .wf-web .fld{height:7px}
+  .gthumb-mock .wf-web .btn{height:8px}
+  .gthumb-mock .wf-web .pg i{height:1px}
+  .gthumb-mock .wf-web .pg i:first-child{height:3px}
+
+  @media (max-width:1000px){
+    body{padding:26px 18px 40px}
+    .band{height:320px}
+    .mock{padding:34px 18px 120px}
+    .mock-grid{grid-template-columns:repeat(3,1fr)}
+    .mock-admin{padding:30px 18px 120px}
+    .mock-phone{padding:28px 18px 110px}
+    .head,.col,.metric{padding-left:20px;padding-right:20px}
+    .head{flex-direction:column;gap:14px}
+    .meter-row{justify-content:flex-start}
+    .metrics{grid-template-columns:1fr}
+    .metric + .metric{border-left:0;border-top:1px solid rgba(255,255,255,.08)}
+    .body{grid-template-columns:1fr}
+    .col + .col{border-left:0;border-top:1px solid rgba(255,255,255,.08)}
+    .mini-grid{grid-template-columns:1fr}
+    .band .bottom{left:20px;right:20px;flex-direction:column;align-items:flex-start;gap:16px}
+    .top-right{right:20px;top:20px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="caption">
+  <p class="kicker">Variante 03 · Galería</p>
+  <h1>Galería clickeable</h1>
+  <p>La banda deja de ser una sola imagen y se vuelve una <strong>galería clickeable</strong>: las tres miniaturas viven dentro de la captura y cambian la grande. <strong>Tradeoff:</strong> es la única variante que muestra todas las superficies sin hacer la tarjeta más alta, pero cuesta <strong>unas 40 líneas de JS nuevo</strong> con su estado y manejo de foco, más el arreglo <code>captures[]</code>; y quien no hace clic nunca ve el panel ni las otras capturas.</p>
+</header>
+
+<article class="card">
+  <div class="band" data-gallery>
+    <div class="stage" aria-hidden="true">
+      <div class="shot on" data-panel="0">
+        <div class="mock">
+          <div class="mock-bar"><i></i><i></i><i></i><span>anvbarpage.danieldelosriost.workers.dev</span></div>
+          <div class="mock-nav"><b class="wide"></b><b></b><b></b><b></b></div>
+          <div class="mock-grid">
+            <div class="mock-tile"></div><div class="mock-tile hi"></div><div class="mock-tile"></div>
+            <div class="mock-tile"></div><div class="mock-tile"></div>
+          </div>
+        </div>
+      </div>
+      <div class="shot" data-panel="1">
+        <div class="mock-admin">
+          <div class="mock-side"><b class="on"></b><b></b><b></b><b></b><b></b></div>
+          <div class="mock-main">
+            <div class="mock-tblhead"><span></span><span></span><span></span><span></span></div>
+            <div class="mock-tblrow hi"><span></span><span></span><span></span><span></span></div>
+            <div class="mock-tblrow"><span></span><span></span><span></span><span></span></div>
+            <div class="mock-tblrow"><span></span><span></span><span></span><span></span></div>
+            <div class="mock-tblrow"><span></span><span></span><span></span><span></span></div>
+            <div class="mock-tblrow"><span></span><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="shot" data-panel="2">
+        <div class="mock-phone">
+          <div class="phone">
+            <span class="pl"></span><span class="pl short"></span>
+            <span class="pf"></span><span class="pf"></span>
+            <span class="pl short"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="veil"></div>
+    <div class="top">
+      <span class="status">Cliente real · entregado, sin publicar</span>
+    </div>
+    <div class="top-right">
+      <span class="shot-tag" data-shot-tag>product-catalog.webp</span>
+      <span class="counter" data-counter>1 / 3</span>
+    </div>
+    <div class="bottom">
+      <div>
+        <h2 class="band-title">ANV·BAR Web<small>Tienda y panel de administración para una marca de moda</small></h2>
+        <div class="techs band-stack">
+          <span class="tech"><b aria-hidden="true">Re</b>React 19</span>
+          <span class="tech"><b aria-hidden="true">Ts</b>TypeScript</span>
+          <span class="tech"><b aria-hidden="true">Sb</b>Supabase</span>
+        </div>
+      </div>
+      <div class="gthumbs" role="group" aria-label="Capturas de ANV·BAR Web">
+        <button type="button" class="gthumb on" data-thumb="0" data-file="product-catalog.webp" aria-pressed="true" aria-label="Ver captura: catálogo de productos">
+          <span class="gthumb-mock" aria-hidden="true">
+            <span class="wf wf-store">
+              <span class="wf-nav"><span class="wf-bar wide"></span><span class="wf-bar"></span><span class="wf-bar"></span></span>
+              <span class="wf-grid3"><span></span><span></span><span></span><span></span><span></span><span></span></span>
+            </span>
+          </span>
+          <span class="gthumb-cap">Tienda</span>
+        </button>
+        <button type="button" class="gthumb" data-thumb="1" data-file="admin-dashboard.webp" aria-pressed="false" aria-label="Ver captura: panel de administración">
+          <span class="gthumb-mock" aria-hidden="true">
+            <span class="wf wf-admin">
+              <span class="wf-side"><b class="on"></b><b></b><b></b></span>
+              <span class="wf-rows"><span class="r on"></span><span class="r"></span><span class="r"></span></span>
+            </span>
+          </span>
+          <span class="gthumb-cap">Panel</span>
+        </button>
+        <button type="button" class="gthumb" data-thumb="2" data-file="mobile-view.webp" aria-pressed="false" aria-label="Ver captura: vista móvil">
+          <span class="gthumb-mock" aria-hidden="true">
+            <span class="wf wf-mobile">
+              <span class="wf-phone"><span class="l"></span><span class="l short"></span><span class="block"></span><span class="l short"></span></span>
+            </span>
+          </span>
+          <span class="gthumb-cap">Móvil</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="head">
+    <div>
+      <h2>ANV·BAR Web</h2>
+      <p class="tagline">Tienda y panel de administración para una marca de moda</p>
+    </div>
+    <div class="meter-box">
+      <div class="meter-row">
+        <div class="meter" role="img" aria-label="Complejidad 4 de 5"><svg width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L7 14.2l-5-4.9 6.9-1Z"/></svg><svg width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L7 14.2l-5-4.9 6.9-1Z"/></svg><svg width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L7 14.2l-5-4.9 6.9-1Z"/></svg><svg width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L7 14.2l-5-4.9 6.9-1Z"/></svg><svg class="off" width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L7 14.2l-5-4.9 6.9-1Z"/></svg></div>
+        <span class="meter-num">4/5</span>
+      </div>
+      <p class="meter-label">Complejidad</p>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><b>4<em>semanas</em></b><span>de la primera reunión a la entrega, con un cliente real</span></div>
+    <div class="metric"><b>4<em>módulos</em></b><span>organizados por dominio de negocio — catalog, favorites, reviews, admin</span></div>
+    <div class="metric"><b>0<em>permisos</em></b><span>en el frontend: la seguridad vive en la base, con Supabase Auth y políticas RLS</span></div>
+  </div>
+
+  <div class="body">
+    <div class="col">
+      <div class="role">
+        <p class="role-label">Mi rol</p>
+        <p class="role-text">Único proyecto con cliente real. Lo diseñé y lo construí solo, de la primera reunión a la entrega.</p>
+        <p class="role-meta">4 semanas · entregado. Sin publicar: la marca todavía no cargó productos.</p>
+      </div>
+      <section>
+        <p class="label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></svg>
+          Lo que hice
+        </p>
+        <ul class="bullets">
+          <li>Catálogo en vivo desde Supabase detrás de un gate que bloquea el render hasta que termina la carga.</li>
+          <li>Seguridad con Supabase Auth, políticas RLS y lista de administradores, no en el frontend.</li>
+          <li>Panel propio para cargar productos, testimonios y testimonios de clientas sin tocar código.</li>
+        </ul>
+      </section>
+    </div>
+    <div class="col">
+      <section>
+        <p class="label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+          El problema
+        </p>
+        <p class="text">Una marca de moda femenina hecha a mano necesitaba vender sin carrito ni pasarela de pago: catálogo en vivo, pedidos por WhatsApp y un panel propio para gestionar productos y testimonios sin depender de un desarrollador para cada cambio.</p>
+      </section>
+      <section>
+        <p class="label">Stack</p>
+        <div class="techs">
+          <span class="tech"><b aria-hidden="true">Re</b>React 19</span>
+          <span class="tech"><b aria-hidden="true">Ts</b>TypeScript</span>
+          <span class="tech"><b aria-hidden="true">Tw</b>Tailwind CSS</span>
+          <span class="tech"><b aria-hidden="true">Sb</b>Supabase</span>
+          <span class="tech"><b aria-hidden="true">Pg</b>Postgres</span>
+          <span class="tech"><b aria-hidden="true">Rl</b>RLS</span>
+        </div>
+      </section>
+      <footer class="links">
+        <a href="#">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          Ver código
+        </a>
+        <a href="#">Ver demo</a>
+        <span class="meta">Único cliente real · el lanzamiento depende de la marca</span>
+      </footer>
+    </div>
+  </div>
+</article>
+
+<section class="others">
+  <h2>La misma regla en las otras dos fichas</h2>
+  <p>Ambas fichas menores repiten la galería: tres superficies dentro de la misma banda, sin crecer.</p>
+  <div class="mini-grid">
+    <article class="mini">
+      <div class="mini-band" data-gallery>
+        <div class="stage" aria-hidden="true">
+          <div class="shot on" data-panel="0">
+            <div class="mock">
+              <div class="mock-bar"><i></i><i></i><i></i><span>Datara · ventana de escritorio</span></div>
+              <div style="display:flex;gap:10px;margin-top:4px">
+                <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+                  <div style="height:7px;width:70%;border-radius:3px;background:rgba(148,163,184,.28)"></div>
+                  <div style="height:7px;width:52%;border-radius:3px;background:rgba(148,163,184,.18)"></div>
+                  <div style="height:7px;width:62%;border-radius:3px;background:rgba(139,92,246,.42)"></div>
+                  <div style="height:7px;width:44%;border-radius:3px;background:rgba(148,163,184,.18)"></div>
+                </div>
+                <div style="flex:1;display:flex;align-items:flex-end;gap:4px">
+                  <span style="flex:1;height:28%;background:rgba(6,182,212,.35);border-radius:2px"></span>
+                  <span style="flex:1;height:52%;background:rgba(6,182,212,.45);border-radius:2px"></span>
+                  <span style="flex:1;height:38%;background:rgba(6,182,212,.30);border-radius:2px"></span>
+                  <span style="flex:1;height:66%;background:rgba(139,92,246,.55);border-radius:2px"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="shot" data-panel="1">
+            <div class="mock"><div class="wf wf-charts"><div class="wf-chart"><span></span><span></span><span></span><span></span></div></div></div>
+          </div>
+          <div class="shot" data-panel="2">
+            <div class="mock"><div class="wf wf-prov"><span class="p on"></span><span class="p"></span><span class="p"></span></div></div>
+          </div>
+        </div>
+        <div class="veil"></div>
+        <div class="mini-top"><span class="shot-tag" data-shot-tag>ai-data-analysis.webp</span></div>
+        <div class="mini-bottom">
+          <h3 class="mini-title">Datara</h3>
+          <div class="gthumbs mini-thumbs" role="group" aria-label="Capturas de Datara">
+            <button type="button" class="gthumb on" data-thumb="0" data-file="ai-data-analysis.webp" aria-pressed="true" aria-label="Ver captura: análisis de datos con IA"><span class="gthumb-mock" aria-hidden="true"><span class="wf wf-analysis"><span class="la"></span><span class="la short"></span><span class="lb"></span><span class="la short"></span></span></span></button>
+            <button type="button" class="gthumb" data-thumb="1" data-file="interactive-charts.webp" aria-pressed="false" aria-label="Ver captura: gráficos interactivos"><span class="gthumb-mock" aria-hidden="true"><span class="wf wf-charts"><span class="wf-chart"><span></span><span></span><span></span><span></span></span></span></span></button>
+            <button type="button" class="gthumb" data-thumb="2" data-file="llm-providers.webp" aria-pressed="false" aria-label="Ver captura: proveedores de LLM"><span class="gthumb-mock" aria-hidden="true"><span class="wf wf-prov"><span class="p on"></span><span class="p"></span><span class="p"></span></span></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="mini-foot">
+        <span class="tag">Escritorio local-first · 1.500+ pruebas</span>
+        <span class="shot-tag">3 capturas</span>
+      </div>
+    </article>
+
+    <article class="mini">
+      <div class="mini-band" data-gallery>
+        <div class="stage" aria-hidden="true">
+          <div class="shot on" data-panel="0">
+            <div class="mock">
+              <div class="mock-bar"><i></i><i></i><i></i><span>localhost:8501 · Streamlit</span></div>
+              <div style="display:flex;gap:10px;margin-top:4px;flex:1">
+                <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+                  <div style="height:9px;width:100%;border-radius:3px;background:rgba(148,163,184,.20);border:1px solid rgba(255,255,255,.07)"></div>
+                  <div style="height:9px;width:100%;border-radius:3px;background:rgba(148,163,184,.20);border:1px solid rgba(255,255,255,.07)"></div>
+                  <div style="height:16px;width:58%;border-radius:4px;background:rgba(139,92,246,.55)"></div>
+                </div>
+                <div style="flex:1;background:#f8fafc;border-radius:4px;padding:6px;display:flex;flex-direction:column;gap:4px">
+                  <div style="height:5px;width:60%;background:rgba(15,23,42,.55);border-radius:2px"></div>
+                  <div style="height:3px;width:90%;background:rgba(15,23,42,.20);border-radius:2px"></div>
+                  <div style="height:3px;width:84%;background:rgba(15,23,42,.20);border-radius:2px"></div>
+                  <div style="height:3px;width:88%;background:rgba(15,23,42,.20);border-radius:2px"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="shot" data-panel="1">
+            <div class="mock"><div class="wf wf-doc"><div class="doc"><span class="h"></span><span class="t"></span><span class="t"></span><span class="t short"></span></div></div></div>
+          </div>
+          <div class="shot" data-panel="2">
+            <div class="mock"><div class="wf wf-form"><span class="fld"></span><span class="fld"></span><span class="btn"></span></div></div>
+          </div>
+        </div>
+        <div class="veil"></div>
+        <div class="mini-top"><span class="shot-tag" data-shot-tag>web-interface.webp</span></div>
+        <div class="mini-bottom">
+          <h3 class="mini-title">AI PDF Generator</h3>
+          <div class="gthumbs mini-thumbs" role="group" aria-label="Capturas de AI PDF Generator">
+            <button type="button" class="gthumb on" data-thumb="0" data-file="web-interface.webp" aria-pressed="true" aria-label="Ver captura: interfaz web"><span class="gthumb-mock" aria-hidden="true"><span class="wf wf-web"><span class="lft"><span class="fld"></span><span class="btn"></span></span><span class="pg"><i></i><i></i><i></i></span></span></span></button>
+            <button type="button" class="gthumb" data-thumb="1" data-file="generated-document.webp" aria-pressed="false" aria-label="Ver captura: documento generado"><span class="gthumb-mock" aria-hidden="true"><span class="wf wf-doc"><span class="doc"><span class="h"></span><span class="t"></span><span class="t"></span><span class="t short"></span></span></span></span></button>
+            <button type="button" class="gthumb" data-thumb="2" data-file="web-generation.webp" aria-pressed="false" aria-label="Ver captura: generación desde la web"><span class="gthumb-mock" aria-hidden="true"><span class="wf wf-form"><span class="fld"></span><span class="fld"></span><span class="btn"></span></span></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="mini-foot">
+        <span class="tag">CLI + web · 301 pruebas · PDF byte-idéntico</span>
+        <span class="shot-tag">3 capturas</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+(function(){
+  var groups = document.querySelectorAll('[data-gallery]');
+  Array.prototype.forEach.call(groups, function(group){
+    var thumbs = group.querySelectorAll('[data-thumb]');
+    var panels = group.querySelectorAll('[data-panel]');
+    var tag = group.querySelector('[data-shot-tag]');
+    var counter = group.querySelector('[data-counter]');
+
+    function activate(index){
+      Array.prototype.forEach.call(panels, function(panel){
+        panel.classList.toggle('on', Number(panel.getAttribute('data-panel')) === index);
+      });
+      Array.prototype.forEach.call(thumbs, function(thumb){
+        var on = Number(thumb.getAttribute('data-thumb')) === index;
+        thumb.classList.toggle('on', on);
+        thumb.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if(tag && thumbs[index]){
+        tag.textContent = thumbs[index].getAttribute('data-file');
+      }
+      if(counter){
+        counter.textContent = (index + 1) + ' / ' + panels.length;
+      }
+    }
+
+    Array.prototype.forEach.call(thumbs, function(thumb){
+      thumb.addEventListener('click', function(){
+        activate(Number(thumb.getAttribute('data-thumb')));
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
