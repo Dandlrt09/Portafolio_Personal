@@ -8,8 +8,12 @@ const Header = () => {
     const { t, language, toggleLanguage } = useLanguage();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+    /* El orden es el del recorrido real de la página: about → skills → projects → contact.
+       Habilidades tiene acceso propio porque es la sección que un reclutador abre primero y
+       antes sólo se alcanzaba scrolleando. */
     const navLinks = [
         { name: t.nav.about, href: "#about" },
+        { name: t.nav.skills, href: "#skills" },
         { name: t.nav.projects, href: "#projects" },
         { name: t.nav.contact, href: "#contact" },
     ];

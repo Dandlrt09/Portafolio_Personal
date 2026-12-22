@@ -11,7 +11,9 @@ Sources read: `tailwind.config.js`, `src/index.css`, `index.html`,
 | --- | --- | --- | --- |
 | `background` | `#0f172a` | Page base, scrollbar track, `theme-color` meta | `tailwind.config.js` |
 | `surface` | `#1e293b` | Cards and panels | `tailwind.config.js` |
-| `primary` | `#8b5cf6` | Main accent: primary CTA, gradient start, hover text | `tailwind.config.js` |
+| `primary` | `#8b5cf6` | Brand violet: gradient start (`from-primary`), borders, focus rings, `bg-primary/10-20` tints | `tailwind.config.js` |
+| `text-primary` | `#a78bfa` | **Violet as text or icon** on a dark surface — 6.56:1, passes AA for normal text | `tailwind.config.js` (`theme.extend.textColor`) |
+| `bg-primary` | `#7c3aed` | **Violet as a filled action surface** (CTA) — 5.70:1 with white text, passes AA for normal text | `tailwind.config.js` (`theme.extend.backgroundColor`) |
 | `secondary` | `#06b6d4` | Secondary accent: badge border/text, gradient end | `tailwind.config.js` |
 | `accent` | `#f43f5e` | Rose accent (declared; not used in Hero/Header) | `tailwind.config.js` |
 | `text` | `#f8fafc` | Body and heading text | `tailwind.config.js` |
@@ -121,7 +123,9 @@ entre plano y degradado lo convierte en dos objetos visuales distintos.
 | --- | --- |
 | `text` `#f8fafc` | Títulos y contenido principal |
 | `text-muted` `#94a3b8` | Cuerpo, subtítulos, labels secundarios |
-| `primary` `#8b5cf6` | Acción e identidad: CTA, palabra clave |
+| `primary` `#8b5cf6` | Identidad y trazo: degradé, bordes, anillo de foco |
+| `text-primary` `#a78bfa` | Violeta como **texto** sobre fondo oscuro (6,56:1). Tagline de ficha, etiqueta «Mi rol», palabras clave |
+| `bg-primary` `#7c3aed` | Violeta como **superficie de acción** (5,70:1 con texto blanco). Botones CTA |
 | `secondary` `#06b6d4` | Información y estado: badge, link, indicador |
 | `accent` `#f43f5e` | Solo alerta o error. Uso actual: el error del formulario de contacto |
 
