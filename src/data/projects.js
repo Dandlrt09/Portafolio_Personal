@@ -1,6 +1,17 @@
 import dataraBrand from '../assets/projects/datara.webp';
 import anvbarHero from '../assets/projects/anvbar.webp';
 import aiPdfMark from '../assets/projects/ai-pdf-mark.svg';
+/* Capturas de las tres fichas destacadas. Vienen de los repos de cada proyecto
+   (docs/screenshots) recomprimidas a 1400px de ancho: 2,4 MB de originales quedaron en 311 KB. */
+import dataraAnalysis from '../assets/projects/datara-analysis.webp';
+import dataraCharts from '../assets/projects/datara-charts.webp';
+import dataraProviders from '../assets/projects/datara-providers.webp';
+import anvbarCatalog from '../assets/projects/anvbar-catalog.webp';
+import anvbarAdmin from '../assets/projects/anvbar-admin.webp';
+import anvbarQuickView from '../assets/projects/anvbar-quick-view.webp';
+import aipdfWeb from '../assets/projects/aipdf-web.webp';
+import aipdfDocument from '../assets/projects/aipdf-document.webp';
+import aipdfGeneration from '../assets/projects/aipdf-generation.webp';
 import olistImg from '../assets/projects/olist_app.png';
 import churnImg from '../assets/projects/churn_app.png';
 import globalSuperstoreImg from '../assets/projects/global_superstore.png';
@@ -51,11 +62,11 @@ export const featuredProjects = [
     {
         id: 'datara',
         category: 'ai',
-        status: { es: 'En desarrollo activo', en: 'Active development' },
+        status: { es: 'Escritorio local-first · Windows', en: 'Local-first desktop · Windows' },
         title: { es: 'Datara', en: 'Datara' },
         tagline: {
-            es: 'Análisis de datos con chat en lenguaje natural',
-            en: 'Data analysis through a natural-language chat'
+            es: 'Análisis de datos con chat, en tu propio escritorio',
+            en: 'Data analysis with a chat, on your own desktop'
         },
         role: {
             es: 'Lo construyo yo, de punta a punta: arquitectura, backend y frontend. Los agentes de IA son mi equipo de ejecución, no el criterio.',
@@ -67,14 +78,14 @@ export const featuredProjects = [
         },
         metrics: {
             es: [
-                { value: '3', unit: 'capas', label: 'core, server y web, desacopladas y con proveedores de LLM intercambiables' },
-                { value: '1', unit: 'sandbox', label: 'entorno de ejecución aislado, escrito a medida, potente para pandas y Plotly' },
-                { value: '0', unit: 'archivos', label: 'del dataset subidos al modelo: solo recibe esquema, metadata, estadísticas y una muestra mínima' }
+                { value: '1.500+', unit: 'pruebas', label: 'automatizadas: pytest en el backend y Vitest en el front, con CI en cada push' },
+                { value: '1', unit: 'ejecutable', label: 'con su propia ventana: corre en tu máquina, sin Python instalado y sin subir datos a ningún servidor' },
+                { value: '3', unit: 'capas', label: 'core, server y web, desacopladas y con proveedores de LLM intercambiables' }
             ],
             en: [
-                { value: '3', unit: 'layers', label: 'core, server, and web — decoupled, with interchangeable LLM providers' },
-                { value: '1', unit: 'sandbox', label: 'a purpose-built isolated execution environment, powerful enough for pandas and Plotly' },
-                { value: '0', unit: 'files', label: 'of the dataset uploaded to the model: it only receives the schema, metadata, statistics, and a minimal sample' }
+                { value: '1,500+', unit: 'tests', label: 'automated: pytest on the backend and Vitest on the front end, with CI on every push' },
+                { value: '1', unit: 'executable', label: 'with its own window: it runs on your machine, with no Python installed and no data uploaded to any server' },
+                { value: '3', unit: 'layers', label: 'core, server, and web — decoupled, with interchangeable LLM providers' }
             ]
         },
         problem: {
@@ -82,29 +93,57 @@ export const featuredProjects = [
             en: 'Analyzing data with AI means knowing how to code or using English-only tools, and almost all of them force you to upload your files to a third party\'s server. I want Datara to be a local program: work with private data without the fear of uploading it to a website. Distrust is healthy.'
         },
         decision: {
-            es: 'El reto no fue la IA, fue el sandbox. El código que genera el modelo puede tener loops infinitos, imports peligrosos o errores de sintaxis, así que construí un entorno de ejecución aislado y a la vez potente como para que pandas y Plotly funcionen. Ahí está también la frontera de los datos: el dataset no se sube, al modelo solo le llegan el esquema, la metadata, las estadísticas y una muestra mínima de filas, y los datos reales los lee el sandbox desde tu disco. La arquitectura está separada en tres capas — core, server y web — con proveedores de LLM intercambiables, para no quedar atado a uno solo.',
-            en: 'The challenge was not the AI — it was the sandbox. Model-generated code can contain infinite loops, dangerous imports, or syntax errors, so I built an isolated execution environment that is still powerful enough for pandas and Plotly to run. That is also where the data boundary sits: the dataset is not uploaded — the model only receives the schema, the metadata, the statistics and a minimal sample of rows — and the real data is read by the sandbox from your disk. The architecture is split into three layers — core, server, and web — with interchangeable LLM providers so the project is not tied to a single one.'
+            es: 'El reto no fue la IA, fue el sandbox. El código que genera el modelo puede tener loops infinitos, imports peligrosos o errores de sintaxis, así que construí un entorno de ejecución aislado y a la vez potente como para que pandas y Plotly funcionen. Ahí está también la frontera de los datos: Datara es local-first, tus datos y tu perfil quedan en tu máquina, y las únicas salidas son el proveedor de LLM que configures y un chequeo de actualización contra GitHub. La arquitectura está separada en tres capas — core, server y web — con proveedores intercambiables: OpenRouter, Groq, Ollama, LM Studio o un endpoint propio.',
+            en: 'The challenge was not the AI — it was the sandbox. Model-generated code can contain infinite loops, dangerous imports, or syntax errors, so I built an isolated execution environment that is still powerful enough for pandas and Plotly to run. That is also where the data boundary sits: Datara is local-first — your data and your profile stay on your machine, and the only outbound calls are to the LLM provider you configure plus a fail-soft update check against GitHub. The architecture is split into three layers — core, server, and web — with interchangeable providers: OpenRouter, Groq, Ollama, LM Studio, or a custom endpoint.'
         },
-        stack: ['Python', 'FastAPI', 'React', 'TypeScript', 'SQLite', 'Gemini API'],
+        stack: ['Python', 'FastAPI', 'React', 'TypeScript', 'Pandas', 'Plotly', 'SQLite'],
         complexity: {
             level: 5,
             reason: {
-                es: 'Sandbox de ejecución aislado escrito a medida, una frontera de datos explícita entre el modelo y tu disco, y tres capas desacopladas con proveedores de LLM intercambiables.',
-                en: 'A purpose-built isolated execution sandbox, an explicit data boundary between the model and your disk, and three decoupled layers with interchangeable LLM providers.'
+                es: 'Sandbox de ejecución aislado escrito a medida, una aplicación local-first donde los datos no salen de tu máquina, y tres capas desacopladas con proveedores de LLM intercambiables.',
+                en: 'A purpose-built isolated execution sandbox, a local-first application where your data never leaves your machine, and three decoupled layers with interchangeable LLM providers.'
             }
         },
+        captures: [
+            {
+                src: dataraAnalysis,
+                alt: {
+                    es: 'Ventana de escritorio de Datara: un chat a la izquierda y el resultado del análisis a la derecha',
+                    en: 'Datara desktop window: a chat on the left and the analysis result on the right'
+                },
+                label: { es: 'Análisis', en: 'Analysis' }
+            },
+            {
+                src: dataraCharts,
+                alt: {
+                    es: 'Gráficos interactivos generados por Datara sobre el dataset cargado',
+                    en: 'Interactive charts generated by Datara from the loaded dataset'
+                },
+                label: { es: 'Gráficos', en: 'Charts' }
+            },
+            {
+                src: dataraProviders,
+                alt: {
+                    es: 'Selector de proveedores de LLM en Datara',
+                    en: 'LLM provider selector in Datara'
+                },
+                label: { es: 'Proveedores', en: 'Providers' }
+            }
+        ],
         image: dataraBrand,
         imageAlt: {
             es: 'Wordmark de Datara sobre el fondo oscuro de su design system',
             en: 'Datara wordmark on its dark design system background'
         },
         repo: 'https://github.com/Dandlrt09/Datara-2',
-        meta: { es: 'Open source (MIT) · pytest · CI', en: 'Open source (MIT) · pytest · CI' }
+        /* `releases/latest` y no un tag fijo: el botón nunca queda apuntando a una versión vieja. */
+        releases: 'https://github.com/Dandlrt09/Datara-2/releases/latest',
+        meta: { es: 'Open source (MIT) · CI en cada push', en: 'Open source (MIT) · CI on every push' }
     },
     {
         id: 'anvbar',
         category: 'client',
-        status: { es: 'Cliente real · entregado, sin publicar', en: 'Real client · delivered, not published' },
+        status: { es: 'Cliente real · entregado, pendiente de lanzamiento', en: 'Real client · delivered, pending launch' },
         title: { es: 'ANV·BAR Web', en: 'ANV·BAR Web' },
         tagline: {
             es: 'Tienda y panel de administración para una marca de moda',
@@ -135,10 +174,10 @@ export const featuredProjects = [
             en: 'A handmade women\'s fashion brand needed to sell without a shopping cart or payment gateway: a live catalogue, WhatsApp orders, and its own panel to manage products and testimonials without a developer for every change.'
         },
         decision: {
-            es: 'El catálogo se lee en vivo desde Supabase con un gate de pantalla completa que bloquea el render hasta que la carga termina, así nadie ve un catálogo a medias. La seguridad la resolví con Supabase Auth, políticas RLS y una lista de administradores autorizados, en lugar de manejar permisos en el frontend. El código está organizado por dominio de negocio — catalog, favorites, reviews, admin —, no por tipo de archivo.',
-            en: 'The catalogue is read live from Supabase behind a full-screen gate that blocks rendering until loading finishes, so nobody ever sees a half-loaded catalogue. Security is handled with Supabase Auth, RLS policies, and an allowlist of administrators instead of frontend-side permission checks. The code is organized by business domain — catalog, favorites, reviews, admin — not by file type.'
+            es: 'El catálogo se lee en vivo desde Supabase con un gate de pantalla completa que bloquea el render hasta que la carga termina, así nadie ve un catálogo a medias, y se mantiene actualizado por Realtime. Las imágenes viven en Supabase Storage. La seguridad la resolví con Supabase Auth, políticas RLS y una lista de administradores autorizados, en lugar de manejar permisos en el frontend. El código está organizado por dominio de negocio — catalog, favorites, reviews, admin —, no por tipo de archivo.',
+            en: 'The catalogue is read live from Supabase behind a full-screen gate that blocks rendering until loading finishes, so nobody ever sees a half-loaded catalogue, and Realtime keeps it current. Images live in Supabase Storage. Security is handled with Supabase Auth, RLS policies, and an allowlist of administrators instead of frontend-side permission checks. The code is organized by business domain — catalog, favorites, reviews, admin — not by file type.'
         },
-        stack: ['React 19', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Postgres', 'RLS'],
+        stack: ['React 19', 'TypeScript', 'Tailwind CSS v4', 'Supabase', 'PostgreSQL', 'RLS', 'Realtime', 'Storage'],
         complexity: {
             level: 4,
             reason: {
@@ -146,6 +185,32 @@ export const featuredProjects = [
                 en: 'A live catalogue behind a render-blocking gate, security handled with Auth plus database-level RLS policies, and code organised by business domain instead of file type.'
             }
         },
+        captures: [
+            {
+                src: anvbarCatalog,
+                alt: {
+                    es: 'Catálogo de la tienda ANV·BAR con la grilla de prendas y el filtro de categorías',
+                    en: 'ANV·BAR storefront catalogue with the garment grid and the category filter'
+                },
+                label: { es: 'Tienda', en: 'Store' }
+            },
+            {
+                src: anvbarAdmin,
+                alt: {
+                    es: 'Panel de administración de ANV·BAR con la tabla de productos y sus acciones',
+                    en: 'ANV·BAR admin panel with the product table and its actions'
+                },
+                label: { es: 'Panel', en: 'Admin' }
+            },
+            {
+                src: anvbarQuickView,
+                alt: {
+                    es: 'Vista rápida de una prenda en ANV·BAR, abierta sobre el catálogo',
+                    en: 'Quick view of a garment in ANV·BAR, opened over the catalogue'
+                },
+                label: { es: 'Producto', en: 'Product' }
+            }
+        ],
         image: anvbarHero,
         imageAlt: {
             es: 'Página de inicio de la tienda ANV·BAR con una prenda bordó sobre fondo floral',
@@ -177,14 +242,14 @@ export const featuredProjects = [
         },
         metrics: {
             es: [
-                { value: '5', unit: 'tipos', label: 'de documento — factura, propuesta, informe, carta y resumen — sobre un mismo motor' },
-                { value: '2', unit: 'días', label: 'del brief de Workana a un proyecto terminado, por iniciativa propia' },
-                { value: '0', unit: 'diferencias', label: 'un test exige que la CLI y la web produzcan PDFs byte-idénticos' }
+                { value: '301', unit: 'pruebas', label: 'corren offline en 6,8 s, sin llamar a ningún modelo: los proveedores están simulados' },
+                { value: '0', unit: 'diferencias', label: 'un test exige que la CLI y la web produzcan PDFs byte-idénticos' },
+                { value: '2', unit: 'interfaces', label: 'una CLI principal y una app de Streamlit opcional, ambas sobre la misma función' }
             ],
             en: [
-                { value: '5', unit: 'types', label: 'of document — invoice, proposal, report, letter, and summary — over one engine' },
-                { value: '2', unit: 'days', label: 'from the Workana brief to a finished project, on my own initiative' },
-                { value: '0', unit: 'differences', label: 'a test demands that the CLI and the web produce byte-identical PDFs' }
+                { value: '301', unit: 'tests', label: 'run offline in 6.8 s without calling a single model: the providers are faked' },
+                { value: '0', unit: 'differences', label: 'a test demands that the CLI and the web produce byte-identical PDFs' },
+                { value: '2', unit: 'surfaces', label: 'a primary CLI and an optional Streamlit app, both over the same function' }
             ]
         },
         problem: {
@@ -192,10 +257,10 @@ export const featuredProjects = [
             en: 'Generating documents with AI usually ends in inconsistent layouts: the model also decides the formatting, so every run looks different. The same request should always produce the same document.'
         },
         decision: {
-            es: 'Separé responsabilidades en lugar de dejar todo al modelo: el LLM redacta el contenido y Python determinista (ReportLab) renderiza el layout. Cinco tipos de documento — factura, propuesta, informe, carta y resumen — comparten un mismo motor, y la CLI y la app de Streamlit son envoltorios finos sobre la misma función. Un test verifica que ambos caminos producen PDFs byte-idénticos.',
-            en: 'I separated responsibilities instead of leaving everything to the model: the LLM writes the content and deterministic Python (ReportLab) renders the layout. Five document types — invoice, proposal, report, letter, and summary — share one engine, and the CLI and the Streamlit app are thin wrappers over the same function. A test asserts that both paths produce byte-identical PDFs.'
+            es: 'Separé responsabilidades en lugar de dejar todo al modelo: el LLM redacta el contenido, Pydantic valida el JSON que devuelve —con un reintento de reparación— y Python determinista (ReportLab) renderiza el layout. La CLI es la superficie principal — cinco tipos de documento sobre un mismo motor — y la app de Streamlit es un extra opcional que se instala aparte, así que las dos son envoltorios finos sobre la misma función. Un test de paridad verifica que ambos caminos producen PDFs byte-idénticos. Encima hay un tope de gasto de USD 5 al mes que falla cerrado: un modelo sin precio declarado se rechaza, nunca se asume gratis.',
+            en: 'I separated responsibilities instead of leaving everything to the model: the LLM writes the content, Pydantic validates the JSON it returns — with one repair retry — and deterministic Python (ReportLab) renders the layout. The CLI is the primary surface — five document types over one engine — and the Streamlit app is an optional extra installed separately, so both are thin wrappers over the same function. A parity test asserts that both paths produce byte-identical PDFs. On top of that sits a USD 5/month cost cap that fails closed: a model with no rate on file is refused, never assumed free.'
         },
-        stack: ['Python', 'Streamlit', 'ReportLab', 'Gemini', 'OpenAI', 'pytest'],
+        stack: ['Python', 'Pydantic', 'Streamlit', 'ReportLab', 'Gemini', 'OpenAI', 'pytest'],
         complexity: {
             level: 4,
             reason: {
@@ -203,6 +268,32 @@ export const featuredProjects = [
                 en: 'A strict split between the content the LLM writes and the layout deterministic Python renders, with five document types over one engine and a test that demands byte-identical PDFs from CLI and web.'
             }
         },
+        captures: [
+            {
+                src: aipdfWeb,
+                alt: {
+                    es: 'Interfaz de Streamlit del generador de PDF: formulario a la izquierda y vista previa del documento a la derecha',
+                    en: 'The PDF generator Streamlit interface: a form on the left and the document preview on the right'
+                },
+                label: { es: 'Interfaz web', en: 'Web UI' }
+            },
+            {
+                src: aipdfDocument,
+                alt: {
+                    es: 'PDF generado por el proyecto, con la maquetación tipográfica aplicada por ReportLab',
+                    en: 'A PDF generated by the project, with the typographic layout applied by ReportLab'
+                },
+                label: { es: 'PDF generado', en: 'Generated PDF' }
+            },
+            {
+                src: aipdfGeneration,
+                alt: {
+                    es: 'Pantalla de generación del documento con el proveedor, el costo y la ruta de salida',
+                    en: 'Document generation screen with the provider, the cost, and the output path'
+                },
+                label: { es: 'Generación', en: 'Generation' }
+            }
+        ],
         image: null,
         imageAlt: null,
         /* Sin foto: la ficha se marca con el símbolo del proyecto y su nombre debajo.
@@ -210,6 +301,8 @@ export const featuredProjects = [
            proyecto sin imagen. */
         logo: aiPdfMark,
         repo: 'https://github.com/Dandlrt09/AI-PDF-Generator',
+        /* Los tres PDFs generados que el README publica como muestra real del resultado. */
+        examples: 'https://github.com/Dandlrt09/AI-PDF-Generator/tree/main/docs/examples',
         meta: { es: 'CI · CLI + web sobre un mismo core', en: 'CI · CLI + web over a single core' }
     }
 ];

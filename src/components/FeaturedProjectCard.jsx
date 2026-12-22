@@ -1,11 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Github, ExternalLink, Target, Lightbulb } from 'lucide-react';
+import { Github, ExternalLink, Target, Lightbulb, Download, FileText } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { cn } from '../lib/utils';
 import { useReveal } from '../lib/motion';
 import { ProjectRole, ComplexityRating } from './ProjectBlocks';
 import StackChips from './StackChips';
+import ProjectGallery from './ProjectGallery';
 
 /* Grilla técnica de la banda. Va en `style` y no como clase arbitraria de Tailwind para
    que el build no dependa de cómo el JIT parsea dos `linear-gradient` en un `bg-[…]`. */
@@ -76,6 +77,15 @@ const FeaturedProjectCard = ({ project }) => {
     const status = project.status ? project.status[language] || project.status.es : null;
     const alt = project.imageAlt ? project.imageAlt[language] || project.imageAlt.es : title;
     const metrics = project.metrics ? project.metrics[language] || project.metrics.es : null;
+    /* Las capturas llegan con `alt` y `label` por idioma; se resuelven acá y no en la galería
+       para que el componente de presentación no tenga que conocer el contexto de idioma. */
+    const captures = project.captures
+        ? project.captures.map((capture) => ({
+              src: capture.src,
+              alt: capture.alt[language] || capture.alt.es,
+              label: capture.label[language] || capture.label.es,
+          }))
+        : null;
 
     /* `margin: '-60px'` mantiene el margen negativo que ya tenía: la ficha entra un poco más
        tarde, cuando de verdad está en pantalla y no asomando por el borde. */
@@ -86,8 +96,19 @@ const FeaturedProjectCard = ({ project }) => {
             {...reveal}
             className="overflow-hidden rounded-2xl border border-white/10 bg-surface"
         >
-            {/* Banda visual. La imagen del proyecto es una placa ancha (1200×630 en Datara),
-                así que se recorta a lo ancho con `object-cover` y se lee como una franja. */}
+            {/* Banda visual. Si el proyecto declara `captures`, la banda es una galería: la
+                captura grande cambia con las miniaturas, que es la única forma de mostrar dos
+                superficies (la tienda y el panel) sin que la ficha crezca en alto. Los otros dos
+                caminos quedan como respaldo para cualquier ficha sin capturas. */}
+            {captures && captures.length > 0 ? (
+                <ProjectGallery
+                    captures={captures}
+                    status={status}
+                    label={labels.captures}
+                    pauseLabel={t.projects.pauseRotation}
+                    playLabel={t.projects.playRotation}
+                />
+            ) : (
             <div className="relative h-[240px] overflow-hidden bg-background lg:h-[300px]" style={GRID_STYLE}>
                 {project.image ? (
                     <img src={project.image} alt={alt} className="h-full w-full object-cover" />
@@ -115,6 +136,7 @@ const FeaturedProjectCard = ({ project }) => {
                     </span>
                 )}
             </div>
+            )}
 
             {/* Título */}
             <div className="px-7 pb-6 pt-8 lg:px-9">
@@ -172,6 +194,30 @@ const FeaturedProjectCard = ({ project }) => {
                             >
                                 <ExternalLink size={16} />
                                 {t.projects.viewDemo}
+                            </a>
+                        )}
+
+                        {project.examples && (
+                            <a
+                                href={project.examples}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-2 text-sm font-medium transition-colors hover:text-primary"
+                            >
+                                <FileText size={16} />
+                                {t.projects.viewExamples}
+                            </a>
+                        )}
+
+                        {project.releases && (
+                            <a
+                                href={project.releases}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-white/10 hover:text-primary"
+                            >
+                                <Download size={16} />
+                                {t.projects.download}
                             </a>
                         )}
 
